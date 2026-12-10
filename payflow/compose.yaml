@@ -5,7 +5,7 @@ services:
       POSTGRES_DB: payflow
       POSTGRES_USER: payflow
       POSTGRES_PASSWORD: ${PAYFLOW_DB_PASSWORD:?Set PAYFLOW_DB_PASSWORD in .env}
-      PAYFLOW_JWT_SECRET: ${PAYFLOW_JWT_SECRET:?Set PAYFLOW_JWT_SECRET in .env}
+      
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -22,6 +22,7 @@ services:
     environment:
       PAYFLOW_APP_PASSWORD: ${PAYFLOW_APP_PASSWORD:?Set PAYFLOW_APP_PASSWORD in .env}
       PAYFLOW_MIGRATOR_PASSWORD: ${PAYFLOW_MIGRATOR_PASSWORD:?Set PAYFLOW_MIGRATOR_PASSWORD in .env}
+      PAYFLOW_JWT_SECRET: ${PAYFLOW_JWT_SECRET:?Set PAYFLOW_JWT_SECRET in .env}
     ports:
       - "127.0.0.1:8080:8080"
 
